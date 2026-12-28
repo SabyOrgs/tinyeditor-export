@@ -14,10 +14,12 @@ import bridge from './bridge';
 import {fitStage} from './layout';
 import MobileNav from './mobile-nav.jsx';
 import TouchKeys from './touch-keys.jsx';
+import FileBar from './file-bar.jsx';
+import {isPlay, isStandalone} from './standalone';
 import './academy.css';
 
-const isPlay = new URLSearchParams(location.search).get('mode') === 'play';
 document.documentElement.dataset.mode = isPlay ? 'play' : 'edit';
+document.documentElement.classList.toggle('academy-standalone', isStandalone);
 fitStage(null);
 
 class Academy extends React.Component {
@@ -39,13 +41,14 @@ class Academy extends React.Component {
                     canManageFiles={false}
                     canSave={false}
                     canUseCloud={false}
+                    menuBar={isStandalone ? <FileBar /> : null}
                     projectId="0"
                     securityManager={lockedSecurityManager}
                     onVmInit={this.handleVm}
                 />
                 {isPlay ? null : <MobileNav />}
                 <TouchKeys />
-                {isPlay ? null : (
+                {isPlay || isStandalone ? null : (
                     <a
                         className="academy-source"
                         href="source.html"

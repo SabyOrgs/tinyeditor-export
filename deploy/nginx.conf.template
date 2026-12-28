@@ -5,10 +5,10 @@ server {
     index index.html;
     access_log off;
 
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors ${ACADEMY_HOST}" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://trampoline.turbowarp.org wss://device-manager.scratch.mit.edu:20110 ws://127.0.0.1:20111; worker-src 'self' blob:; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors ${ACADEMY_HOST}" always;
     add_header X-Content-Type-Options nosniff always;
     add_header Referrer-Policy no-referrer always;
-    add_header Permissions-Policy "camera=(), geolocation=(), payment=(), usb=()" always;
+    add_header Permissions-Policy "camera=(self), geolocation=(), payment=(), usb=(self)" always;
 
     gzip on;
     gzip_types text/javascript application/javascript image/svg+xml text/css application/json;
