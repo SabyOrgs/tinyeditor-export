@@ -21,7 +21,8 @@
 :global([class*="gui_body-wrapper"]) { height: 100% !important; }
 :global([class*="stage-header_stage-size-toggle-group"]) { display: none; }
 :global(html:not(.academy-phone) [class*="gui_editor-wrapper"]) { flex: 1 1 0 !important; min-width: 0 !important; }
-:global(html:not(.academy-phone) [class*="gui_stage-and-target-wrapper"]) { flex: 0 0 auto !important; }
+/* As wide as the stage. A long list of sprites wraps instead of pushing the blocks away. */
+:global(html:not(.academy-phone) [class*="gui_stage-and-target-wrapper"]) { flex: 0 0 auto !important; width: min-content; }
 :global(.academy-mobile) { display: none; }
 :global([data-mode="play"] #app) { display: flex; justify-content: center; }
 
@@ -83,3 +84,54 @@
 :global(.academy-source) { position: fixed; z-index: 5; left: 6px; bottom: 6px; font: 11px sans-serif; color: #46566B; background: #FFFFFF; padding: 2px 5px; border-radius: 4px; }
 :global(.academy-phone .academy-source) { display: none; }
 :global(.academy-phone[data-panel="stage"] .academy-source) { display: block; bottom: 64px; left: auto; right: 6px; }
+
+/* The bar with the File menu, when the editor is opened on its own. */
+:global(.academy-standalone [class*="gui_body-wrapper"]) { height: calc(100% - 52px) !important; }
+:global(.academy-standalone.academy-phone [class*="gui_body-wrapper"]) { height: calc(100% - 112px) !important; }
+:global(.academy-file-bar) {
+    position: relative; z-index: 491; flex: none; box-sizing: border-box; height: 52px; padding: 0 12px 0 0;
+    display: flex; align-items: center; gap: 12px; background: #14233A; color: #FFFFFF;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px;
+}
+:global(.academy-file) { position: relative; flex: none; }
+:global(.academy-file-button) {
+    height: 52px; padding: 0 20px; border: 0; background: none; color: inherit; cursor: pointer;
+    font-family: inherit; font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 10px;
+}
+:global(.academy-file-button:hover), :global(.academy-file-button[aria-expanded="true"]) { background: #F26B3A; color: #14233A; }
+:global(.academy-file-button svg) { width: 12px; height: 8px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:global(.academy-file-menu) {
+    position: absolute; top: 52px; left: 0; min-width: 320px; padding: 6px; box-sizing: border-box; background: #14233A;
+    border-radius: 0 0 10px 0; box-shadow: 0 8px 24px #0B162666;
+}
+:global(.academy-file-menu button) {
+    width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 6px; background: none; color: #FFFFFF; cursor: pointer;
+    font-family: inherit; font-weight: 700; font-size: 17px; text-align: start; white-space: nowrap;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+:global(.academy-file-menu button:hover), :global(.academy-file-menu button:focus-visible) { background: #F26B3A; color: #14233A; }
+:global(.academy-file-menu kbd) { font-family: inherit; font-weight: 600; font-size: 14px; }
+:global(input.academy-title) { flex: 0 1 280px; min-width: 60px; width: 280px; font-size: 16px; }
+:global(input.academy-title::placeholder) { font-size: 16px; }
+:global(.academy-note) { color: #CBD6E2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:global(.academy-bar-source) { margin-inline-start: auto; color: #CBD6E2; font-size: 13px; white-space: nowrap; }
+:global(.academy-file-bar button:focus-visible), :global(.academy-bar-source:focus-visible) { outline: 3px solid #7CC6E8; outline-offset: -3px; }
+:global(.academy-dialog) {
+    max-width: min(460px, calc(100vw - 32px)); box-sizing: border-box; padding: 24px; border: 0; border-radius: 12px; background: #FFFFFF; color: #14233A;
+    font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; box-shadow: 0 16px 48px #0B162680;
+}
+:global(.academy-dialog::backdrop) { background: #0B162699; }
+:global(.academy-dialog h2) { margin: 0 0 8px; font-size: 21px; line-height: 1.3; overflow-wrap: anywhere; }
+:global(.academy-dialog p) { margin: 0 0 20px; overflow-wrap: anywhere; }
+:global(.academy-dialog div) { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+:global(.academy-dialog button) {
+    min-height: 44px; padding: 0 18px; border: 1.5px solid #7C8A9D; border-radius: 8px; background: #FFFFFF; color: #14233A; cursor: pointer;
+    font-family: inherit; font-weight: 700; font-size: 16px;
+}
+:global(.academy-dialog .academy-dialog-yes) { background: #F26B3A; border-color: #F26B3A; }
+:global(.academy-dialog button:focus-visible) { outline: 3px solid #14233A; outline-offset: 2px; }
+:global(.academy-drawer-closed [class*="gui_extension-button-container"]) { display: none; }
+@media (max-width: 640px) {
+    :global(.academy-bar-source), :global(.academy-note), :global(.academy-file-menu kbd) { display: none; }
+    :global(input.academy-title) { flex: 1 1 0; }
+}

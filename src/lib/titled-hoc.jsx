@@ -56,7 +56,8 @@ const TitledHOC = function (WrappedComponent) {
                 if (urlTitle) {
                     newTitle = urlTitle;
                 } else {
-                    newTitle = this.props.intl.formatMessage(messages.defaultProjectTitle);
+                    // TinyCodeCamp: no made-up title. The title box shows a hint and files are called project.sb3.
+                    newTitle = '';
                     isDefault = true;
                 }
             }
